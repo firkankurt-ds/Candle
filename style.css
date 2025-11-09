@@ -1,0 +1,658 @@
+/* ========== NAVBAR ========== */
+header {
+    background: #ffffffcc;
+    position: sticky;
+    top: 0;
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid #d3e3ff;
+    box-shadow: 0 4px 12px rgba(19, 90, 150, 0.05);
+  }
+  
+  .navbar {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 1rem 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  
+  .logo {
+    font-weight: 800;
+    font-size: 1.4rem;
+    background: linear-gradient(90deg, #ff7a3c, #135a96);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    letter-spacing: 1px;
+    transition: transform 0.25s ease, opacity 0.25s ease;
+    cursor: pointer;
+  }
+  
+  .logo:hover {
+    transform: scale(1.05);
+    opacity: 0.85;
+  }
+  
+  .nav-links {
+    display: flex;
+    gap: 1.5rem;
+    list-style: none;
+  }
+  
+  .nav-links a {
+    text-decoration: none;
+    color: #135a96;
+    font-weight: 500;
+    transition: color 0.2s ease;
+  }
+  
+  .nav-links a:hover {
+    color: #ff7a3c;
+  }
+  
+  /* ========== GENEL ========== */
+  
+  body {
+    /* Bodrum günbatımı paleti */
+    background: linear-gradient(
+      -45deg,
+      #fce1c3,  /* sıcak günbatımı turuncusu */
+      #ffd4b8,  /* şeftali ton */
+      #e0f2ff,  /* açık gökyüzü mavisi */
+      #cfe8ff   /* yumuşak deniz mavisi */
+    );
+    background-size: 400% 400%;
+    animation: softGlow 20s ease-in-out infinite;
+    background-attachment: fixed;
+
+    color: #135a96;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    text-align: center;
+    padding: 3rem;
+  }  
+  
+  /* Yavaşça renk değişimi animasyonu */
+  @keyframes softGlow {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+  
+  
+  h1 {
+    color: #ff7a3c;
+    letter-spacing: 0.05em;
+  }
+  
+  /* ========== HERO ========== */
+  
+  .hero {
+    max-width: 800px;
+    margin: 2rem auto 3rem;
+    background-color: #ffffff;
+    padding: 2.5rem 2rem;
+    border-radius: 24px;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.08);
+    text-align: center;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: heroFadeIn 0.7s ease-out forwards, heroFloat 8s ease-in-out infinite;
+  }
+  
+  /* Yeni animasyon: hafif yukarı-aşağı dalgalanma */
+  @keyframes heroFloat {
+    0%, 100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+  
+  
+  .hero h1 {
+    color: #ff7a3c;
+    font-size: 2.4rem;
+    margin-bottom: 0.8rem;
+  }
+  
+  .hero p {
+    color: #135a96;
+    font-size: 1rem;
+    margin-bottom: 1.6rem;
+  }
+  
+  /* HERO BUTONU */
+  .btn-hero {
+    display: inline-block;
+    padding: 0.9rem 2rem;
+    border-radius: 999px;
+    background: linear-gradient(270deg, #ff7a3c, #135a96, #ff7a3c);
+    background-size: 200% 200%;
+    animation: gradientMove 6s ease infinite;
+    color: #fff;
+    font-weight: 600;
+    text-decoration: none;
+    box-shadow: 0 8px 20px rgba(255, 122, 60, 0.35);
+    transition: all 0.25s ease;
+  }
+  
+  .btn-hero:hover {
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 14px 30px rgba(19, 90, 150, 0.35);
+    filter: brightness(1.1);
+  }
+  
+  .btn-hero:active {
+    transform: scale(0.97);
+    box-shadow: 0 4px 10px rgba(19, 90, 150, 0.25);
+  }
+  
+  /* ✨ Renk geçiş animasyonu */
+  @keyframes gradientMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }  
+  
+  /* HERO GÖRSELİ */
+  .hero-image {
+    width: 120px;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 50%;
+    margin: 0 auto 1.2rem;
+    border: 4px solid #f5fbff;
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.15);
+    animation: heroFadeIn 0.7s ease-out forwards;
+    animation-delay: 0.15s;
+  }
+  
+  @keyframes heroFadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  /* ========== ÜRÜNLER ========== */
+  
+  #products {
+    margin-top: 3rem;
+  }
+  
+ /* Ürünler başlığı */
+#products {
+  text-align: center; /* 🔹 Bu satır tüm başlığı ortalar */
+}
+
+#products h2 {
+  font-size: 1.8rem;
+  margin-bottom: 1.8rem;
+  color: #135a96;
+  font-family: 'Playfair Display', serif;
+  letter-spacing: 0.5px;
+  position: relative;
+  display: inline-block; /* alt çizgiyi hizalamak için */
+  text-shadow: 0 2px 6px rgba(19, 90, 150, 0.15);
+}
+
+/* Gradient alt çizgi */
+#products h2::after {
+  content: "";
+  display: block;
+  width: 90px;
+  height: 3px;
+  margin: 0.6rem auto 0;
+  background: linear-gradient(90deg, #ff7a3c, #135a96);
+  border-radius: 2px;
+  box-shadow: 0 2px 8px rgba(255, 122, 60, 0.25);
+  animation: underlineGlow 4s ease-in-out infinite;
+}
+
+/* Hafif yanıp sönme efekti */
+@keyframes underlineGlow {
+  0%, 100% {
+    opacity: 0.6;
+    transform: scaleX(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scaleX(1.05);
+  }
+}
+
+  
+    
+  
+  /* Grid düzeni */
+  .product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 2rem;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  
+  /* ÜRÜN KARTI – modern & ışıklı vitrin */
+  .product-card {
+    max-width: 320px;
+    margin: 0 auto;
+    background: linear-gradient(135deg, #ffffff 0%, #f8fbff 100%);
+    border-radius: 20px;
+    padding: 1.5rem;
+    box-shadow: 0 10px 25px rgba(19, 90, 150, 0.08);
+    border: 2px solid transparent;
+    background-clip: padding-box;
+    position: relative;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+  
+  /* Kenarlarda gradient ışık efekti */
+  .product-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 20px;
+    padding: 2px;
+    background: linear-gradient(135deg, rgba(255,122,60,0.6), rgba(19,90,150,0.6));
+    -webkit-mask:
+      linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+  
+  /* Hover efekti */
+  .product-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 18px 40px rgba(19, 90, 150, 0.15);
+  }
+  
+  .product-card:hover::before {
+    opacity: 1;
+  }
+  
+  /* Ürün görseli */
+  .product-image {
+    width: 100%;
+    border-radius: 12px;
+    margin-bottom: 1rem;
+    display: block;
+  }
+  
+  /* Ürün başlığı (aydınlatmalı yazı) */
+  .product-card h3 {
+    margin-bottom: 0.6rem;
+    color: #ff7a3c;
+    font-family: 'Playfair Display', serif;
+    font-weight: 600;
+    font-size: 1.25rem;
+    letter-spacing: 0.03em;
+    text-shadow: 0 2px 8px rgba(255, 122, 60, 0.25);
+  }
+  
+  
+  /* Ürün açıklaması ve fiyat */
+  .product-desc {
+    font-size: 0.95rem;
+    color: #394960;
+    margin-bottom: 0.9rem;
+    line-height: 1.7;
+    font-family: "Georgia", "Times New Roman", serif;
+  }  
+  
+  .product-price {
+    font-weight: 700;
+    color: #135a96;
+    font-family: 'Playfair Display', serif;
+    letter-spacing: 0.05em;
+    font-size: 1rem;
+  }
+  
+  /* ========== HİKAYEMİZ & İLETİŞİM ========== */
+  
+  #about {
+    max-width: 700px;
+    margin: 3rem auto;
+    text-align: center;
+    color: #135a96;
+  }
+  
+  #about h2 {
+    color: #ff7a3c;
+    margin-bottom: 1rem;
+  }
+  
+/* ===== İLETİŞİM BÖLÜMÜ ===== */
+#contact {
+  max-width: 720px;
+  margin: 6rem auto 4rem;
+  padding: 3rem 2rem;
+  background: linear-gradient(145deg, #fff9f5 0%, #f5fbff 100%);
+  border-radius: 28px;
+  box-shadow: 0 16px 38px rgba(19, 90, 150, 0.08);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  font-family: 'Playfair Display', serif;
+}
+
+/* Kenarlarda yumuşak ışıltı */
+#contact::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 10% 10%, rgba(255,122,60,0.12), transparent 60%),
+              radial-gradient(circle at 90% 90%, rgba(19,90,150,0.12), transparent 60%);
+  pointer-events: none;
+}
+
+/* Başlık */
+#contact h2 {
+  font-family: 'Great Vibes', cursive;
+  color: #ff7a3c;
+  font-size: 2.3rem;
+  margin-bottom: 1.2rem;
+  text-shadow: 0 2px 6px rgba(255, 122, 60, 0.25);
+}
+
+/* Alt çizgi */
+#contact h2::after {
+  content: "";
+  display: block;
+  width: 80px;
+  height: 3px;
+  margin: 0.8rem auto 1.8rem;
+  background: linear-gradient(90deg, #ff7a3c, #135a96);
+  border-radius: 2px;
+}
+
+/* Açıklama metni */
+#contact p {
+  color: #2f3e54;
+  font-size: 1.05rem;
+  margin-bottom: 1.6rem;
+  line-height: 1.7;
+}
+
+/* Instagram Butonu */
+#contact .btn {
+  background: linear-gradient(90deg, #ff7a3c, #135a96);
+  color: #fff;
+  padding: 0.9rem 2rem;
+  border-radius: 999px;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  transition: all 0.3s ease;
+  box-shadow: 0 10px 24px rgba(255, 122, 60, 0.35);
+  /* 🔥 Yeni eklenen kısım: Glow efekti */
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.4),
+               0 0 20px rgba(255, 122, 60, 0.3),
+               0 0 35px rgba(19, 90, 150, 0.25);
+}
+
+
+#contact .btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 32px rgba(19, 90, 150, 0.35),
+              0 0 25px rgba(255, 122, 60, 0.25);
+  filter: brightness(1.08);
+}
+
+
+
+/* Mobil uyum */
+@media (max-width: 480px) {
+  #contact {
+    padding: 2rem 1.3rem;
+  }
+
+  #contact h2 {
+    font-size: 2rem;
+  }
+
+  #contact p {
+    font-size: 0.95rem;
+  }
+}
+
+  
+  /* FOOTER */
+  footer {
+    text-align: center;
+    padding: 2rem 0;
+    border-top: 1px solid #d3e3ff;
+    color: #555;
+    font-size: 0.9rem;
+  }
+  
+  /* ========== SCROLL FADE ========== */
+  
+  .scroll-fade {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: all 0.8s ease-out;
+  }
+  
+  .scroll-fade.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  
+  /* ========== MOBİL DÜZEN ========== */
+  
+  @media (max-width: 768px) {
+    body {
+      padding: 1.5rem 1rem;
+    }
+  
+    h1 {
+      font-size: 2rem;
+    }
+  
+    #products h2,
+    #about h2,
+    #contact h2 {
+      font-size: 1.4rem;
+    }
+  
+    .product-grid {
+      display: flex;
+      gap: 1.2rem;
+      overflow-x: auto;
+      padding-bottom: 0.5rem;
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+    }
+  
+    .product-card {
+      min-width: 260px;
+      scroll-snap-align: start;
+    }
+  
+    .navbar {
+      padding: 0.75rem 1rem;
+    }
+  
+    .nav-links {
+      gap: 0.75rem;
+      font-size: 0.85rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+  }
+  
+  
+  @media (max-width: 480px) {
+    h1 {
+      font-size: 1.7rem;
+    }
+  
+    .product-card {
+      padding: 1.2rem;
+    }
+  
+    .product-desc {
+      font-size: 0.85rem;
+    }
+  
+    .hero {
+      padding: 2rem 1.3rem;
+    }
+  
+    .hero h1 {
+      font-size: 2rem;
+    }
+  }
+  /* ===== HİKAYEMİZ BÖLÜMÜ GÖRSEL STİL ===== */
+#about {
+  max-width: 850px;
+  margin: 5rem auto;
+  padding: 3rem 2rem;
+  border-radius: 24px;
+  color: #1e3a5f;
+  text-align: left;
+  line-height: 1.75;
+  background: linear-gradient(135deg, #fffaf5 0%, #f0f7ff 100%);
+  box-shadow: 0 15px 40px rgba(19, 90, 150, 0.1);
+  font-family: 'Georgia', 'Times New Roman', serif;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Başlık */
+#about h2 {
+  text-align: center;
+  color: #ff7a3c;
+  font-size: 2rem;
+  letter-spacing: 0.5px;
+  margin-bottom: 2rem;
+  font-family: 'Playfair Display', serif;
+}
+
+/* Paragraflar */
+#about p {
+  margin-bottom: 1.4rem;
+  font-size: 1.05rem;
+  color: #2f3e54;
+  text-align: justify;
+}
+
+/* Özel fade-in ve yukarı kayış efekti */
+@keyframes aboutFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+#about.scroll-fade.visible {
+  animation: aboutFadeUp 1.3s ease-out both;
+}
+
+/* Hafif parlayan kenar efekti */
+#about::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 24px;
+  background: radial-gradient(circle at top left, rgba(255,122,60,0.12), transparent 60%),
+              radial-gradient(circle at bottom right, rgba(19,90,150,0.1), transparent 70%);
+  pointer-events: none;
+}
+
+/* ===== HİKAYEMİZ BÖLÜMÜ GÖRSEL STİL ===== */
+#about {
+  max-width: 880px;
+  margin: 5rem auto;
+  padding: 3rem 2rem;
+  border-radius: 24px;
+  color: #1e3a5f;
+  text-align: left;
+  line-height: 1.75;
+  background: linear-gradient(135deg, #fffaf5 0%, #f2f8ff 100%);
+  box-shadow: 0 18px 40px rgba(19, 90, 150, 0.12);
+  font-family: 'Playfair Display', serif;
+  position: relative;
+  overflow: hidden;
+  animation: aboutFadeUp 1.3s ease-out both;
+}
+
+/* Başlık */
+#about h2 {
+  text-align: center;
+  color: #ff7a3c;
+  font-size: 2.4rem;
+  letter-spacing: 1px;
+  margin-bottom: 2.2rem;
+  font-family: 'Great Vibes', cursive;
+  text-shadow: 0 3px 8px rgba(255, 122, 60, 0.25);
+}
+#about h2::after {
+  content: "";
+  display: block;
+  width: 80px;
+  height: 3px;
+  margin: 0.8rem auto 1.5rem;
+  background: linear-gradient(90deg, #ff7a3c, #135a96);
+  border-radius: 2px;
+}
+#about h2::after {
+  opacity: 0;
+  animation: fadeLine 1.2s ease forwards;
+  animation-delay: 0.3s;
+}
+
+@keyframes fadeLine {
+  from { opacity: 0; transform: scaleX(0); }
+  to { opacity: 1; transform: scaleX(1); }
+}
+
+
+/* Paragraflar */
+#about p {
+  margin-bottom: 1.4rem;
+  font-size: 1.05rem;
+  color: #2f3e54;
+  text-align: justify;
+}
+
+/* Fade-in ve yukarı kayış */
+@keyframes aboutFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Kenar ışıltı efekti */
+#about::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 24px;
+  background: radial-gradient(circle at top left, rgba(255,122,60,0.12), transparent 60%),
+              radial-gradient(circle at bottom right, rgba(19,90,150,0.1), transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+}
